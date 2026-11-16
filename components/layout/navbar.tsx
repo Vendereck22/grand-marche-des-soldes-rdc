@@ -14,7 +14,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { WHATSAPP_STAND_URL } from "@/lib/contact-links";
+import { REGISTRATION_FORM_URL } from "@/lib/contact-links";
 
 const NAV_ITEMS = [
   { label: "Accueil", href: "#home" },
@@ -108,7 +108,13 @@ export function Navbar() {
         {/* Actions & CTA Desktop */}
         <div className="hidden items-center gap-3 md:flex">
           <Button
-            render={<Link href={WHATSAPP_STAND_URL} target="_blank" rel="noreferrer" />}
+            render={
+              <Link
+                href={REGISTRATION_FORM_URL}
+                target="_blank"
+                rel="noreferrer"
+              />
+            }
             nativeButton={false}
             className={cn(
               "h-10 rounded-full px-5 text-sm font-semibold shadow-xs transition-all hover:shadow-md focus-visible:ring-2 active:scale-95",
@@ -117,14 +123,20 @@ export function Navbar() {
                 : "bg-brand-yellow text-neutral-950 hover:bg-white focus-visible:ring-white",
             )}
           >
-            Réserver un stand
+            Réserver votre stand
           </Button>
         </div>
 
         {/* Bouton Hamburger & Menu Mobile */}
         <div className="flex items-center gap-2 lg:hidden">
           <Button
-            render={<Link href={WHATSAPP_STAND_URL} target="_blank" rel="noreferrer" />}
+            render={
+              <Link
+                href={REGISTRATION_FORM_URL}
+                target="_blank"
+                rel="noreferrer"
+              />
+            }
             nativeButton={false}
             size="sm"
             className={cn(
@@ -134,7 +146,7 @@ export function Navbar() {
                 : "bg-brand-yellow text-neutral-950 hover:bg-white",
             )}
           >
-            Réserver un stand
+            Réserver votre stand
           </Button>
 
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -207,7 +219,7 @@ export function Navbar() {
                 <Button
                   render={
                     <Link
-                      href={WHATSAPP_STAND_URL}
+                      href={REGISTRATION_FORM_URL}
                       target="_blank"
                       rel="noreferrer"
                       onClick={() => setIsOpen(false)}
@@ -216,7 +228,7 @@ export function Navbar() {
                   nativeButton={false}
                   className="h-11 w-full rounded-full bg-red-600 text-sm font-semibold text-white shadow-xs hover:bg-red-700"
                 >
-                  Réserver un stand
+                  Réserver votre stand
                 </Button>
               </div>
             </SheetContent>

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
-import { WHATSAPP_STAND_URL } from "@/lib/contact-links";
+import { REGISTRATION_FORM_URL } from "@/lib/contact-links";
 
 export function HeroSection() {
   const reduceMotion = useReducedMotion();
@@ -66,7 +66,7 @@ export function HeroSection() {
             className="mt-7 flex flex-col gap-3 sm:flex-row"
           >
             <Link
-              href={WHATSAPP_STAND_URL}
+              href={REGISTRATION_FORM_URL}
               target="_blank"
               rel="noreferrer"
               className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-brand-yellow px-6 text-base font-bold text-neutral-950 transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"

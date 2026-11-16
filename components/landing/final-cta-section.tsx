@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Globe2, Mail, MapPin, Phone } from "lucide-react";
-import { WHATSAPP_EVENT_URL, WHATSAPP_STAND_URL } from "@/lib/contact-links";
+import { REGISTRATION_FORM_URL, WHATSAPP_EVENT_URL } from "@/lib/contact-links";
 
 const FOOTER_LINKS = [
   { label: "À propos", href: "#about" },
@@ -31,12 +31,12 @@ export function FinalCtaSection() {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link
-              href={WHATSAPP_STAND_URL}
+              href={REGISTRATION_FORM_URL}
               target="_blank"
               rel="noreferrer"
               className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-brand-red px-5 font-bold text-white transition-colors hover:bg-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
             >
-              Devenir exposant
+              Réserver votre stand
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
             <Link

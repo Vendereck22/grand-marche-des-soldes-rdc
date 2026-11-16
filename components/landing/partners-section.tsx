@@ -6,6 +6,7 @@ import {
   Radio,
   Wrench,
 } from "lucide-react";
+import { REGISTRATION_FORM_URL } from "@/lib/contact-links";
 
 const PARTNER_PROFILES = [
   {
@@ -91,10 +92,12 @@ export function PartnersSection() {
             </div>
 
             <Link
-              href="/devenir-partenaire"
+              href={REGISTRATION_FORM_URL}
+              target="_blank"
+              rel="noreferrer"
               className="mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-brand-yellow px-6 font-bold text-neutral-950 transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:w-auto"
             >
-              Devenir partenaire
+              Réserver votre stand
               <ArrowUpRight className="size-5" aria-hidden="true" />
             </Link>
           </aside>

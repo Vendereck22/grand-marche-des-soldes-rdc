@@ -6,7 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { WHATSAPP_STAND_URL } from "@/lib/contact-links";
+import { REGISTRATION_FORM_URL } from "@/lib/contact-links";
 
 const FAQ_ITEMS = [
   {
@@ -34,8 +34,8 @@ const FAQ_ITEMS = [
     answer:
       "Vous pouvez demander le dossier exposant par e-mail. L’équipe vous transmettra les formats d’espace, les conditions de participation et les prochaines étapes.",
     link: {
-      label: "Demander le dossier exposant",
-      href: WHATSAPP_STAND_URL,
+      label: "Réserver votre stand",
+      href: REGISTRATION_FORM_URL,
     },
   },
   {
@@ -43,8 +43,8 @@ const FAQ_ITEMS = [
     answer:
       "Les institutions, entreprises, médias et partenaires techniques peuvent construire une collaboration adaptée à leurs objectifs de visibilité et d’impact.",
     link: {
-      label: "Demander le dossier partenariat",
-      href: "/devenir-partenaire",
+      label: "Réserver votre stand",
+      href: REGISTRATION_FORM_URL,
     },
   },
 ] as const;
@@ -102,8 +102,8 @@ export function FaqSection() {
                 {"link" in item && item.link ? (
                   <Link
                     href={item.link.href}
-                    target={item.link.href.startsWith("http") ? "_blank" : undefined}
-                    rel={item.link.href.startsWith("http") ? "noreferrer" : undefined}
+                    target="_blank"
+                    rel="noreferrer"
                     className="mt-4 inline-flex font-bold text-brand-red"
                   >
                     {item.link.label}
