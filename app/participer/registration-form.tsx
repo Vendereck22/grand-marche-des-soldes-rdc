@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { submitRegistration, type RegistrationFormState } from "./actions";
 import {
@@ -20,7 +19,13 @@ function FieldError({ message }: { message?: string }) {
 const inputClass =
   "h-12 w-full rounded-md border border-neutral-300 bg-white px-4 text-neutral-950 outline-none transition focus:border-brand-red focus:ring-2 focus:ring-brand-red/15";
 
-export function RegistrationForm({ defaultType }: { defaultType: RegistrationType }) {
+export function RegistrationForm({
+  defaultType,
+  accessKey,
+}: {
+  defaultType: RegistrationType;
+  accessKey: string;
+}) {
   const [state, formAction, isPending] = useActionState(submitRegistration, initialState);
   const [registrationType, setRegistrationType] = useState<RegistrationType>(defaultType);
 
@@ -32,19 +37,16 @@ export function RegistrationForm({ defaultType }: { defaultType: RegistrationTyp
         </div>
         <h2 className="mt-6 font-heading text-3xl font-black uppercase">Demande enregistrée</h2>
         <p className="mt-4 max-w-xl leading-7 text-neutral-600">{state.message}</p>
-        <Link
-          href="/"
-          className="mt-8 inline-flex h-11 items-center gap-2 rounded-md bg-brand-red px-5 font-bold text-white hover:bg-brand-red-dark"
-        >
-          Retour à l’accueil
-          <ArrowRight className="size-4" aria-hidden="true" />
-        </Link>
+        <p className="mt-6 text-sm font-bold text-neutral-500">
+          Vous pouvez maintenant fermer cette page.
+        </p>
       </div>
     );
   }
 
   return (
     <form action={formAction} className="bg-white p-5 sm:p-8 lg:p-10">
+      <input type="hidden" name="accessKey" value={accessKey} />
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <label htmlFor="type" className="mb-2 block text-sm font-bold">Je souhaite</label>

@@ -91,7 +91,7 @@ export function PartnersSection() {
             </div>
 
             <Link
-              href="/participer?type=partner"
+              href="/devenir-partenaire"
               className="mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-brand-yellow px-6 font-bold text-neutral-950 transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:w-auto"
             >
               Devenir partenaire

@@ -16,7 +16,8 @@ Le site est disponible sur [http://localhost:3000](http://localhost:3000).
 ## Parcours disponibles
 
 - `/` : landing page de l’événement
-- `/participer` : formulaire participant, exposant ou partenaire
+- `/participer?access=...` : formulaire privé accessible uniquement avec `FORM_ACCESS_KEY`
+- `/devenir-partenaire` : formulaire public de proposition de partenariat
 - `/admin/connexion` : connexion à l’administration
 - `/admin` : tableau de bord des inscriptions
 - `/admin/export` : export CSV protégé
@@ -32,7 +33,8 @@ ADMIN_PASSWORD="mot-de-passe-fort"
 ADMIN_SESSION_SECRET="secret-aleatoire-long"
 NEXT_PUBLIC_SITE_URL="http://localhost:3000"
 CONTACT_EMAIL="contact@newbell-agency.com"
-CONTACT_PHONE="+243892556950"
+CONTACT_PHONE="0816299060"
+FORM_ACCESS_KEY="remplacer-par-une-cle-privee-longue"
 CONTACT_WEBSITE="https://www.newbell-agency.com"
 ```
 

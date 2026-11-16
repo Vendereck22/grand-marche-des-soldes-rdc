@@ -49,6 +49,9 @@ export default async function AdminPage({
             { phone: { contains: q } },
             { organization: { contains: q } },
             { exhibitorCategory: { contains: q } },
+            { jobTitle: { contains: q } },
+            { partnerOrganizationType: { contains: q } },
+            { partnershipInterests: { contains: q } },
             { sector: { contains: q } },
           ],
         }
@@ -151,6 +154,7 @@ export default async function AdminPage({
                   <tr key={registration.id} className="align-top hover:bg-neutral-50/70">
                     <td className="px-5 py-5">
                       <strong>{registration.firstName} {registration.lastName}</strong>
+                      {registration.jobTitle ? <span className="mt-1 block text-neutral-500">{registration.jobTitle}</span> : null}
                       <a href={`mailto:${registration.email}`} className="mt-1 block text-neutral-500 hover:text-brand-red">{registration.email}</a>
                       <a href={`tel:${registration.phone}`} className="mt-1 block text-neutral-500 hover:text-brand-red">{registration.phone}</a>
                     </td>
@@ -162,7 +166,13 @@ export default async function AdminPage({
                           {exhibitorCategoryLabels[registration.exhibitorCategory] ?? registration.exhibitorCategory}
                         </span>
                       ) : null}
+                      {registration.partnerOrganizationType ? (
+                        <span className="mt-1 block font-bold text-brand-red">{registration.partnerOrganizationType}</span>
+                      ) : null}
                       <span className="mt-1 block text-neutral-500">{registration.sector}</span>
+                      {registration.partnershipInterests ? (
+                        <span className="mt-2 block max-w-xs text-xs leading-5 text-neutral-500">{registration.partnershipInterests}</span>
+                      ) : null}
                     </td>
                     <td className="px-5 py-5 text-neutral-500">
                       {new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeStyle: "short" }).format(registration.createdAt)}

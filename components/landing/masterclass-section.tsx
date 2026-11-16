@@ -4,19 +4,20 @@ import { CalendarDays, Mic2 } from "lucide-react";
 const MASTERCLASSES = [
   {
     title: "Entrepreneur en RDC : quels impôts dois-je réellement payer ?",
-    speakers: "DGI, SIA d’avocats et Velex Advisory",
+    speakers: "",
   },
   {
-    title: "Odoo : l’outil qui permet de piloter son entreprise comme une grande",
-    speakers: "Patrick Kalume, Official Odoo Partner for RDC",
+    title:
+      "Odoo : l’outil qui permet de piloter son entreprise comme une grande",
+    speakers: "",
   },
   {
     title: "Ils l’ont fait : les entrepreneurs congolais qui se démarquent",
-    speakers: "Michelange Katende, Christopher Mukoka et Sivi Malukisa",
+    speakers: "",
   },
   {
     title: "Comment obtenir un financement pour son entreprise en RDC ?",
-    speakers: "Institutions financières, ANADEC, FOGEC et partenaires",
+    speakers: "",
   },
 ] as const;
 
@@ -29,10 +30,14 @@ export function MasterclassSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="section-intro">
           <div>
-            <p className="text-sm font-black uppercase text-brand-red">Transmission & expertise</p>
+            <p className="text-sm font-black uppercase text-brand-red">
+              Transmission & expertise
+            </p>
             <h2 className="section-title font-black">
               4 masterclass pour
-              <span className="block text-brand-red">entreprendre avec méthode</span>
+              <span className="block text-brand-red">
+                entreprendre avec méthode
+              </span>
             </h2>
           </div>
           <p className="section-description text-neutral-600">
@@ -51,12 +56,19 @@ export function MasterclassSection() {
               className="object-cover object-center"
             />
             <div className="absolute left-5 top-5 bg-brand-yellow px-5 py-4 text-neutral-950 shadow-xl sm:left-8 sm:top-8">
-              <strong className="font-heading text-4xl font-black leading-none">04</strong>
-              <span className="mt-1 block text-xs font-black uppercase">sessions d’experts</span>
+              <strong className="font-heading text-4xl font-black leading-none">
+                04
+              </strong>
+              <span className="mt-1 block text-xs font-black uppercase">
+                sessions d’experts
+              </span>
             </div>
             <div className="absolute inset-x-0 bottom-0 flex flex-wrap gap-4 bg-brand-red px-5 py-4 text-sm font-bold text-white sm:px-8">
               <span className="inline-flex items-center gap-2">
-                <CalendarDays className="size-4 text-brand-yellow" aria-hidden="true" />
+                <CalendarDays
+                  className="size-4 text-brand-yellow"
+                  aria-hidden="true"
+                />
                 11 et 12 décembre 2026
               </span>
               <span className="inline-flex items-center gap-2">
@@ -80,7 +92,7 @@ export function MasterclassSection() {
                     {masterclass.title}
                   </h3>
                   <p className="mt-3 text-sm font-bold leading-6 text-brand-red">
-                    Animé par {masterclass.speakers}
+                    {masterclass.speakers}
                   </p>
                 </div>
               </article>

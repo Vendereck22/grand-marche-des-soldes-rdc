@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Globe2, Mail, MapPin, Phone } from "lucide-react";
+import { WHATSAPP_EVENT_URL, WHATSAPP_STAND_URL } from "@/lib/contact-links";
 
 const FOOTER_LINKS = [
   { label: "À propos", href: "#about" },
@@ -13,7 +14,7 @@ const FOOTER_LINKS = [
 
 const CONTACTS = [
   { icon: Mail, label: "contact@newbell-agency.com", href: "mailto:contact@newbell-agency.com" },
-  { icon: Phone, label: "+243 892 556 950", href: "tel:+243892556950" },
+  { icon: Phone, label: "0816299060", href: "tel:0816299060" },
   { icon: Globe2, label: "newbell-agency.com", href: "https://www.newbell-agency.com" },
 ] as const;
 
@@ -30,17 +31,21 @@ export function FinalCtaSection() {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link
-              href="/participer?type=exhibitor"
+              href={WHATSAPP_STAND_URL}
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-brand-red px-5 font-bold text-white transition-colors hover:bg-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
             >
               Devenir exposant
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
             <Link
-              href="/participer?type=participant"
+              href={WHATSAPP_EVENT_URL}
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex h-11 items-center justify-center rounded-md border border-neutral-950/25 px-5 font-bold transition-colors hover:bg-white"
             >
-              Participer
+              Nous écrire sur WhatsApp
             </Link>
           </div>
         </div>

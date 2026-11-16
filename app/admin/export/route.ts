@@ -29,6 +29,9 @@ export async function GET(request: NextRequest) {
               { phone: { contains: q } },
               { organization: { contains: q } },
               { exhibitorCategory: { contains: q } },
+              { jobTitle: { contains: q } },
+              { partnerOrganizationType: { contains: q } },
+              { partnershipInterests: { contains: q } },
               { sector: { contains: q } },
             ],
           }
@@ -38,17 +41,21 @@ export async function GET(request: NextRequest) {
   });
 
   const rows = [
-    ["Date", "Type", "Statut", "Prénom", "Nom", "E-mail", "Téléphone", "Organisation", "Catégorie exposant", "Secteur", "Ville", "Message"],
+    ["Date", "Type", "Statut", "Prénom", "Nom", "Fonction", "E-mail", "Téléphone", "Organisation", "Type d’organisation", "Site web", "Catégorie exposant", "Intérêts partenariat", "Secteur", "Ville", "Message"],
     ...registrations.map((item) => [
       item.createdAt.toISOString(),
       item.type,
       item.status,
       item.firstName,
       item.lastName,
+      item.jobTitle,
       item.email,
       item.phone,
       item.organization,
+      item.partnerOrganizationType,
+      item.websiteUrl,
       item.exhibitorCategory,
+      item.partnershipInterests,
       item.sector,
       item.city,
       item.message,

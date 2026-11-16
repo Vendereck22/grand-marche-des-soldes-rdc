@@ -14,6 +14,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { WHATSAPP_STAND_URL } from "@/lib/contact-links";
 
 const NAV_ITEMS = [
   { label: "Accueil", href: "#home" },
@@ -107,7 +108,7 @@ export function Navbar() {
         {/* Actions & CTA Desktop */}
         <div className="hidden items-center gap-3 md:flex">
           <Button
-            render={<Link href="/participer?type=exhibitor" />}
+            render={<Link href={WHATSAPP_STAND_URL} target="_blank" rel="noreferrer" />}
             nativeButton={false}
             className={cn(
               "h-10 rounded-full px-5 text-sm font-semibold shadow-xs transition-all hover:shadow-md focus-visible:ring-2 active:scale-95",
@@ -123,7 +124,7 @@ export function Navbar() {
         {/* Bouton Hamburger & Menu Mobile */}
         <div className="flex items-center gap-2 lg:hidden">
           <Button
-            render={<Link href="/participer?type=exhibitor" />}
+            render={<Link href={WHATSAPP_STAND_URL} target="_blank" rel="noreferrer" />}
             nativeButton={false}
             size="sm"
             className={cn(
@@ -206,7 +207,9 @@ export function Navbar() {
                 <Button
                   render={
                     <Link
-                      href="/participer?type=exhibitor"
+                      href={WHATSAPP_STAND_URL}
+                      target="_blank"
+                      rel="noreferrer"
                       onClick={() => setIsOpen(false)}
                     />
                   }

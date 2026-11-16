@@ -18,6 +18,23 @@ export const EXHIBITOR_CATEGORIES = [
   { value: "CORPORATE", label: "Corporate" },
 ] as const;
 
+export const PARTNER_ORGANIZATION_TYPES = [
+  "Institution publique",
+  "Entreprise privée",
+  "Média",
+  "Agence ou prestataire technique",
+  "ONG ou association",
+  "Autre",
+] as const;
+
+export const PARTNERSHIP_INTERESTS = [
+  "Sponsoring financier",
+  "Partenariat institutionnel",
+  "Partenariat média",
+  "Appui technique ou logistique",
+  "Dotation de produits ou services",
+] as const;
+
 export const SECTORS = [
   "Agroalimentaire",
   "Artisanat et création",
@@ -48,4 +65,16 @@ export function isRegistrationStatus(value: string): value is RegistrationStatus
 
 export function isExhibitorCategory(value: string): value is ExhibitorCategory {
   return EXHIBITOR_CATEGORIES.some((item) => item.value === value);
+}
+
+export function isPartnerOrganizationType(
+  value: string,
+): value is (typeof PARTNER_ORGANIZATION_TYPES)[number] {
+  return PARTNER_ORGANIZATION_TYPES.some((item) => item === value);
+}
+
+export function isPartnershipInterest(
+  value: string,
+): value is (typeof PARTNERSHIP_INTERESTS)[number] {
+  return PARTNERSHIP_INTERESTS.some((item) => item === value);
 }

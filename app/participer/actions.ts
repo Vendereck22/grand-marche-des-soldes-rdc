@@ -15,6 +15,7 @@ export async function submitRegistration(
   formData: FormData,
 ): Promise<RegistrationFormState> {
   const text = (name: string) => String(formData.get(name) ?? "").trim();
+  const accessKey = text("accessKey");
   const type = text("type");
   const firstName = text("firstName");
   const lastName = text("lastName");
@@ -28,6 +29,10 @@ export async function submitRegistration(
   const website = text("website");
   const consentToContact = formData.get("consentToContact") === "on";
   const errors: Record<string, string> = {};
+
+  if (!process.env.FORM_ACCESS_KEY || accessKey !== process.env.FORM_ACCESS_KEY) {
+    return { success: false, message: "Ce lien d’inscription n’est pas valide." };
+  }
 
   if (website) return { success: true, message: "Votre demande a bien été enregistrée." };
   if (!isRegistrationType(type)) errors.type = "Choisissez un type de participation.";
