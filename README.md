@@ -1,6 +1,6 @@
 # Grand Marché des Soldes RDC
 
-Landing page et système de gestion des inscriptions pour le Grand Marché des Soldes RDC.
+Landing page et formulaires d’inscription pour le Grand Marché des Soldes RDC.
 
 ## Démarrage local
 
@@ -18,9 +18,6 @@ Le site est disponible sur [http://localhost:3000](http://localhost:3000).
 - `/` : landing page de l’événement
 - `/participer?access=...` : formulaire privé accessible uniquement avec `FORM_ACCESS_KEY`
 - `/devenir-partenaire` : formulaire public de proposition de partenariat
-- `/admin/connexion` : connexion à l’administration
-- `/admin` : tableau de bord des inscriptions
-- `/admin/export` : export CSV protégé
 
 ## Variables d’environnement
 
@@ -28,9 +25,6 @@ Créer un fichier `.env` avec les valeurs suivantes :
 
 ```env
 DATABASE_URL="postgresql://utilisateur:mot-de-passe@hote/base?sslmode=require"
-ADMIN_EMAIL="contact@newbell-agency.com"
-ADMIN_PASSWORD="mot-de-passe-fort"
-ADMIN_SESSION_SECRET="secret-aleatoire-long"
 NEXT_PUBLIC_SITE_URL="http://localhost:3000"
 CONTACT_EMAIL="contact@newbell-agency.com"
 CONTACT_PHONE="0816299060"

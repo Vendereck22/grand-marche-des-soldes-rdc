@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { isExhibitorCategory, isRegistrationType } from "@/lib/registration-options";
 
@@ -66,7 +65,6 @@ export async function submitRegistration(
         consentToContact,
       },
     });
-    revalidatePath("/admin");
     return {
       success: true,
       message: "Merci, votre demande a bien été enregistrée. Notre équipe vous recontactera prochainement.",

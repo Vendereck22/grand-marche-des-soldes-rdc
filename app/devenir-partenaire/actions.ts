@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import {
   isPartnerOrganizationType,
@@ -80,7 +79,6 @@ export async function submitPartnerRequest(
         consentToContact,
       },
     });
-    revalidatePath("/admin");
     return {
       success: true,
       message: "Votre proposition de partenariat a bien été transmise. Notre équipe vous contactera prochainement.",
