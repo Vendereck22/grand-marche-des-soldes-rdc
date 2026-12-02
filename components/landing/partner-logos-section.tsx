@@ -1,6 +1,6 @@
 import { readdirSync } from "node:fs";
 import path from "node:path";
-import Image from "next/image";
+import { PartnerLogoCarousel } from "@/components/landing/partner-logo-carousel";
 
 const PARTNER_LOGO_DIRECTORY = "mds-partenaires";
 const IMAGE_EXTENSION = /\.(avif|gif|jpe?g|png|svg|webp)$/i;
@@ -68,28 +68,7 @@ export function PartnerLogosSection() {
           </p>
         </div>
 
-        <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-          {logos.map(({ fileName, name }, index) => (
-            <li
-              key={fileName}
-              className="partner-logo-card"
-              style={{ animationDelay: `${Math.min(index, 10) * 70}ms` }}
-            >
-              <div className="flex min-h-36 items-center justify-center rounded-sm border border-neutral-200 bg-white p-5 transition duration-200 hover:-translate-y-1 hover:border-brand-red/30 hover:shadow-md sm:min-h-40 sm:p-6">
-                <div className="relative h-20 w-full sm:h-24">
-                  <Image
-                    src={`/${PARTNER_LOGO_DIRECTORY}/${encodeURIComponent(fileName)}`}
-                    alt={`Logo ${name}`}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 639px) 44vw, (max-width: 1023px) 28vw, 20vw"
-                    className="object-contain"
-                  />
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <PartnerLogoCarousel logos={logos} />
       </div>
     </section>
   );
