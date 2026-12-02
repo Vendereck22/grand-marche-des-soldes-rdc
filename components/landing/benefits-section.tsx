@@ -50,10 +50,11 @@ export function BenefitsSection() {
           <Image
             src="/images/benefits/business-handshake.png"
             alt="Entrepreneure concluant un partenariat professionnel"
-            width={1434}
-            height={1434}
+            unoptimized
+            width={1145}
+            height={1374}
             sizes="(max-width: 1024px) 90vw, 40vw"
-            className="absolute -bottom-6 left-1/2 z-10 h-[46%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom sm:h-[55%] lg:left-auto lg:right-[-15%] lg:h-[59%] lg:translate-x-0 xl:right-[-6%]"
+            className="absolute -bottom-6 left-1/2 z-10 h-[24rem] w-auto max-w-none -translate-x-1/2 object-contain object-bottom sm:h-[29rem] lg:left-auto lg:right-[-15%] lg:h-[34rem] lg:translate-x-0 xl:right-[-6%]"
           />
         </div>
 

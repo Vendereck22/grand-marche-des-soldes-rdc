@@ -9,6 +9,7 @@ import { SectorsSection } from "@/components/landing/sectors-section";
 import { MasterclassSection } from "@/components/landing/masterclass-section";
 import { ExhibitorsSection } from "@/components/landing/exhibitors-section";
 import { CommunitySection } from "@/components/landing/community-section";
+import { PartnerLogosSection } from "@/components/landing/partner-logos-section";
 import { PartnersSection } from "@/components/landing/partners-section";
 import { FaqSection } from "@/components/landing/faq-section";
 import { FinalCtaSection } from "@/components/landing/final-cta-section";
@@ -20,6 +21,7 @@ export default function HomePage() {
       <main>
         <HeroSection />
         <StatsSection />
+        <PartnerLogosSection />
         <ConceptSection />
         <BenefitsSection />
         <AudienceSection />

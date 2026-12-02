@@ -3,37 +3,43 @@ import Image from "next/image";
 const ACTIVITIES = [
   {
     title: "Exposition & vente",
-    description: "Des stands pour découvrir, comparer et acheter directement auprès des marques.",
+    description:
+      "Des stands pour découvrir, comparer et acheter directement auprès des marques.",
     image: "/images/activities/exhibition.jpg",
     alt: "Stand de vente installé pour un événement",
   },
   {
     title: "Masterclass",
-    description: "Des échanges pratiques avec des experts de l’entrepreneuriat et de la gestion.",
+    description:
+      "Des échanges pratiques avec des experts de l’entrepreneuriat et de la gestion.",
     image: "/images/activities/masterclass.jpg",
     alt: "Intervenante animant une masterclass",
   },
   {
     title: "Tombola géante",
-    description: "Des tirages et de nombreux lots pour récompenser les participants.",
+    description:
+      "Des tirages et de nombreux lots pour récompenser les participants.",
     image: "/images/activities/tombola.jpg",
     alt: "Trophée symbolisant les lots de la tombola",
   },
   {
     title: "Ventes flash",
-    description: "Des offres limitées et des réductions exceptionnelles annoncées sur place.",
-    image: "/images/activities/flash-sales.jpg",
+    description:
+      "Des offres limitées et des réductions exceptionnelles annoncées sur place.",
+    image: "/images/activities/flash-sales.png",
     alt: "Cliente célébrant une offre promotionnelle",
   },
   {
     title: "Rencontres B2B",
-    description: "Un cadre privilégié pour nouer des partenariats et développer son réseau.",
+    description:
+      "Un cadre privilégié pour nouer des partenariats et développer son réseau.",
     image: "/images/activities/b2b.jpg",
     alt: "Professionnel participant à une rencontre commerciale",
   },
   {
     title: "Jeux & loisirs",
-    description: "Des animations conviviales pour faire du salon une expérience familiale.",
+    description:
+      "Des animations conviviales pour faire du salon une expérience familiale.",
     image: "/images/activities/games.jpg",
     alt: "Jeune participant à une activité de loisirs",
   },
@@ -48,7 +54,9 @@ export function ActivitiesSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="section-intro">
           <div>
-            <p className="text-sm font-black uppercase text-brand-red">Au programme</p>
+            <p className="text-sm font-black uppercase text-brand-red">
+              Au programme
+            </p>
             <h2 className="section-title font-black text-neutral-950">
               Deux jours pour vivre
               <span className="block text-brand-red">le marché autrement</span>
@@ -82,7 +90,9 @@ export function ActivitiesSection() {
                 <h3 className="font-heading text-2xl font-black uppercase text-neutral-950">
                   {activity.title}
                 </h3>
-                <p className="mt-2 leading-6 text-neutral-600">{activity.description}</p>
+                <p className="mt-2 leading-6 text-neutral-600">
+                  {activity.description}
+                </p>
               </div>
             </article>
           ))}

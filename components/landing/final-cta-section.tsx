@@ -9,6 +9,7 @@ const FOOTER_LINKS = [
   { label: "Secteurs", href: "#sectors" },
   { label: "Masterclass", href: "#masterclass" },
   { label: "Exposants", href: "#exhibitors" },
+  { label: "Partenaires", href: "#partner-logos" },
   { label: "FAQ", href: "#faq" },
 ] as const;
 
@@ -114,9 +115,15 @@ export function FinalCtaSection() {
               </li>
             ))}
           </ul>
-          <p className="mt-7 border-l-2 border-brand-yellow pl-4 text-sm leading-6 text-white/60">
-            Une initiative portée par Newbell Agency.
-          </p>
+          <div className="relative mt-7 aspect-[2.61/1] w-full max-w-[20rem]">
+            <Image
+              src="/logos/axis-newbell-cropped.png"
+              alt="Logo AXIS by New-Bell Agency"
+              fill
+              sizes="(max-width: 448px) 100vw, 20rem"
+              className="object-contain object-left"
+            />
+          </div>
         </div>
       </div>
 

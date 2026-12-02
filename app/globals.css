@@ -52,6 +52,27 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+@keyframes partner-logo-appear {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.partner-logo-card {
+  animation: partner-logo-appear 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-logo-card {
+    animation: none;
+  }
+}
+
 :root {
   --brand-red: #d10b08;
   --brand-red-dark: #8f160e;

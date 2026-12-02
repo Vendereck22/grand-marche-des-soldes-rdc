@@ -1,23 +1,29 @@
 import Image from "next/image";
-import { CalendarDays, Mic2 } from "lucide-react";
+import { CalendarDays, Mic2, Target } from "lucide-react";
 
 const MASTERCLASSES = [
   {
-    title: "Entrepreneur en RDC : quels impôts dois-je réellement payer ?",
-    speakers: "",
+    title: "Financement et accompagnement des PME",
+    theme:
+      "L’entrepreneuriat face aux opportunités : comment les institutions financières et les partenaires au développement peuvent-ils accélérer la croissance des PME ?",
+    objective:
+      "Présenter aux entrepreneurs les mécanismes de financement, d’accompagnement, de structuration et d’accès aux opportunités.",
   },
   {
-    title:
-      "Odoo : l’outil qui permet de piloter son entreprise comme une grande",
-    speakers: "",
+    title: "Économie numérique et transformation digitale",
+    theme:
+      "L’économie numérique : quelles opportunités pour entreprendre, innover et développer les entreprises en RDC ?",
+    subtheme:
+      "Infrastructures, régulation, innovation et transformation digitale au service de la croissance entrepreneuriale.",
+    objective:
+      "Faire comprendre aux entrepreneurs comment le numérique transforme l’environnement des affaires et ouvre de nouvelles perspectives de croissance.",
   },
   {
-    title: "Ils l’ont fait : les entrepreneurs congolais qui se démarquent",
-    speakers: "",
-  },
-  {
-    title: "Comment obtenir un financement pour son entreprise en RDC ?",
-    speakers: "",
+    title: "Compétitivité et conquête du marché local",
+    theme:
+      "Entrepreneuriat et compétitivité des entreprises congolaises : comment se positionner, accéder aux réseaux et conquérir le marché local ?",
+    objective:
+      "Mettre en lumière les stratégies permettant aux entreprises congolaises de produire des biens et services compétitifs, d’innover, de gagner la confiance des consommateurs et d’accéder à de nouvelles opportunités commerciales.",
   },
 ] as const;
 
@@ -34,7 +40,7 @@ export function MasterclassSection() {
               Transmission & expertise
             </p>
             <h2 className="section-title font-black">
-              4 masterclass pour
+              3 panels pour
               <span className="block text-brand-red">
                 entreprendre avec méthode
               </span>
@@ -57,10 +63,10 @@ export function MasterclassSection() {
             />
             <div className="absolute left-5 top-5 bg-brand-yellow px-5 py-4 text-neutral-950 shadow-xl sm:left-8 sm:top-8">
               <strong className="font-heading text-4xl font-black leading-none">
-                04
+                03
               </strong>
               <span className="mt-1 block text-xs font-black uppercase">
-                sessions d’experts
+                panels d’experts
               </span>
             </div>
             <div className="absolute inset-x-0 bottom-0 flex flex-wrap gap-4 bg-brand-red px-5 py-4 text-sm font-bold text-white sm:px-8">
@@ -78,22 +84,39 @@ export function MasterclassSection() {
             </div>
           </div>
 
-          <div className="px-5 py-4 sm:px-8 lg:px-10 lg:py-6">
+          <div className="grid content-start gap-4 bg-neutral-100 p-4 sm:p-6 lg:p-8">
             {MASTERCLASSES.map((masterclass, index) => (
               <article
                 key={masterclass.title}
-                className="grid gap-3 border-b border-neutral-900/10 py-7 last:border-b-0 sm:grid-cols-[3.5rem_1fr] sm:gap-5 lg:py-8"
+                className="grid gap-4 border border-neutral-200 border-l-4 border-l-brand-red bg-white p-5 shadow-sm sm:grid-cols-[3.25rem_1fr] sm:gap-5 sm:p-6"
               >
-                <span className="font-heading text-3xl font-black text-brand-red">
+                <span className="flex size-11 items-center justify-center bg-brand-yellow font-heading text-lg font-black text-neutral-950">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <div>
-                  <h3 className="font-heading text-xl font-black leading-7 text-neutral-950 sm:text-2xl sm:leading-8">
+                <div className="min-w-0">
+                  <p className="text-xs font-black uppercase text-brand-red">Panel {index + 1}</p>
+                  <h3 className="mt-1 font-heading text-xl font-black uppercase leading-tight text-neutral-950 sm:text-2xl">
                     {masterclass.title}
                   </h3>
-                  <p className="mt-3 text-sm font-bold leading-6 text-brand-red">
-                    {masterclass.speakers}
-                  </p>
+                  <div className="mt-4 border-l-2 border-brand-yellow bg-brand-cream px-4 py-3">
+                    <p className="text-[11px] font-black uppercase text-brand-red">Thème</p>
+                    <p className="mt-1 text-sm font-semibold leading-6 text-neutral-800">
+                      {masterclass.theme}
+                    </p>
+                    {"subtheme" in masterclass ? (
+                      <p className="mt-2 border-t border-neutral-900/10 pt-2 text-sm leading-6 text-neutral-700">
+                        <span className="font-bold text-neutral-950">Sous-thème : </span>
+                        {masterclass.subtheme}
+                      </p>
+                    ) : null}
+                  </div>
+                  <div className="mt-4 flex items-start gap-2.5">
+                    <Target className="mt-0.5 size-4 shrink-0 text-brand-red" aria-hidden="true" />
+                    <p className="text-sm leading-6 text-neutral-600">
+                      <span className="font-bold text-neutral-950">Objectif : </span>
+                      {masterclass.objective}
+                    </p>
+                  </div>
                 </div>
               </article>
             ))}
